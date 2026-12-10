@@ -1,0 +1,8 @@
+add_library(dexter_core STATIC src/project.cpp src/ministring.cpp)
+target_include_directories(dexter_core PUBLIC include)
+target_compile_features(dexter_core PUBLIC cxx_std_20)
+if(MSVC)
+  target_compile_options(dexter_core PRIVATE /W4 /permissive-)
+else()
+  target_compile_options(dexter_core PRIVATE -Wall -Wextra -Wpedantic)
+endif()
