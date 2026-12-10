@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.22.1)
+project(dexter_android LANGUAGES CXX)
+add_library(dexter_android SHARED native-lib.cpp ../../../../../core/src/project.cpp ../../../../../core/src/ministring.cpp)
+target_include_directories(dexter_android PRIVATE ../../../../../core/include)
+target_compile_features(dexter_android PRIVATE cxx_std_20)
